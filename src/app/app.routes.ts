@@ -29,6 +29,7 @@ import { Reports } from './dashboard/reports/reports';
 
 // ==================== Not Found Route  ====================
 import { NotFound } from './not-found/not-found';
+import { ProductDetails } from './layout/products/product-details/product-details';
 
 export const routes: Routes = [
   // ================= Layout Routes =================
@@ -41,6 +42,7 @@ export const routes: Routes = [
       { path: 'login', component: LayoutLogin },
       { path: 'home', component: LayoutHome },
       { path: 'products-list', component: LayoutProducts },
+      { path: 'products-list/:id', component: ProductDetails },
       { path: 'profile', component: UserProfile },
       { path: 'cart', component: LayoutCart },
       { path: 'checkout', component: LayoutCheckout },

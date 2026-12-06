@@ -1,1 +1,40 @@
-<p>product works!</p>
+<div class="product-card">
+  <div class="image-container">
+    <img [src]="staticURL + myProduct.img" [alt]="myProduct.name" class="product-img" />
+  </div>
+
+  <div class="card-body">
+    <h3 class="product-title">{{ myProduct.name }}</h3>
+    <p class="product-desc">{{ myProduct.desc }}</p>
+
+    <div class="price-section">
+      <span class="product-price">{{ myProduct.price }} EGP</span>
+    </div>
+
+    <div class="stock-status">
+      @if (myProduct.stockQty <= 3 && myProduct.stockQty > 0) {
+        <p class="text-danger fw-bold">Only {{ myProduct.stockQty }} remaining</p>
+      } @else if (myProduct.stockQty === 0) {
+        <p class="text-danger fw-bold">Out of stock</p>
+      }
+    </div>
+
+    <div class="product-tags">
+      <span class="badge bg-secondary">{{ myProduct.subcategory.name }}</span>
+      <span class="badge bg-info text-dark">{{ myProduct.season }}</span>
+
+      @if (myProduct.isNewArrival) {
+        <span class="badge bg-success">New Arrival</span>
+      }
+      @if (myProduct.isBestSeller) {
+        <span class="badge bg-warning text-dark">Best Seller</span>
+      }
+    </div>
+
+    <div class="action-section">
+      <a [routerLink]="'/products-list/' + myProduct._id" class="btn btn-primary w-100"
+        >Read More</a
+      >
+    </div>
+  </div>
+</div>

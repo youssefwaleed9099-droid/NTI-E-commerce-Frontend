@@ -1,1 +1,30 @@
-<p>product-details works!</p>
+@if (myProduct) {
+  <div class="product-details-container">
+    <div class="image-section">
+      <img [src]="staticURL + myProduct.img" [alt]="myProduct.name" />
+    </div>
+
+    <div class="info-section">
+      <h1 class="product-title">{{ myProduct.name }}</h1>
+
+      <p class="product-price">Price: {{ myProduct.price }} EGP</p>
+
+      <p class="product-desc">{{ myProduct.desc }}</p>
+
+      <div class="tags">
+        <span class="badge">{{ myProduct.subcategory.name }}</span>
+        <span class="badge">{{ myProduct.season }}</span>
+      </div>
+
+      <div class="stock-status">
+        @if (myProduct.isAvailable === true) {
+          <p class="text-success fw-bold">In Stock</p>
+        } @else {
+          <p class="text-danger fw-bold">Out of Stock</p>
+        }
+      </div>
+
+      <button class="btn-add-cart">Add to Cart</button>
+    </div>
+  </div>
+}

@@ -1,0 +1,113 @@
+/* الحاوية الرئيسية */
+.product-details-container {
+  display: flex;
+  flex-wrap: wrap; /* عشان لو الشاشة صغيرة ينزلوا تحت بعض */
+  gap: 40px; /* مسافة بين الصورة والتفاصيل */
+  max-width: 1200px;
+  margin: 40px auto; /* توسيط الصفحة */
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* ظل خفيف */
+}
+
+/* قسم الصورة */
+.image-section {
+  flex: 1 1 400px; /* بياخد مساحة مرنة، أقل عرض 400px */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.image-section img {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* قسم التفاصيل */
+.info-section {
+  flex: 1 1 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* عنوان المنتج */
+.product-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+/* السعر */
+.product-price {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #0d6efd; /* لون أزرق زي الأزرار */
+}
+
+/* الوصف */
+.product-desc {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* التاجات */
+.tags {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.badge {
+  background-color: #f0f0f0;
+  color: #333;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1px solid #ddd;
+}
+
+/* حالة الستوك */
+.stock-status p {
+  font-size: 1.1rem;
+}
+
+/* زرار Add to Cart */
+.btn-add-cart {
+  margin-top: 20px;
+  padding: 12px 24px;
+  background-color: #0d6efd;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  width: 100%; /* بياخد عرض القسم */
+}
+
+.btn-add-cart:hover {
+  background-color: #0b5ed7;
+}
+
+/* التجاوب مع الموبايل (شاشات أقل من 768px) */
+@media (max-width: 768px) {
+  .product-details-container {
+    flex-direction: column; /* الصورة فوق والتفاصيل تحت */
+    margin: 20px;
+  }
+
+  .image-section,
+  .info-section {
+    flex: 1 1 100%;
+  }
+}

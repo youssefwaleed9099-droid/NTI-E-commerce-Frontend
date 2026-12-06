@@ -1,0 +1,89 @@
+/* =========================================
+   1. تنسيق الصفحة الأساسي
+   ========================================= */
+.products-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  min-height: 60vh; /* عشان لو مفيش منتجات الصفحة متبقاش فاضية أوي */
+}
+
+/* عنوان الصفحة (Our Products أو اسم القسم) */
+.page-title {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 40px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   2. شبكة المنتجات (Grid)
+   ========================================= */
+.products-grid {
+  display: grid;
+  /* 
+     auto-fill: بيملى المساحة المتاحة بكروت
+     minmax(250px, 1fr): أقل عرض للكارت 250px، ولو فيه مساحة يكبر
+  */
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 30px; /* المسافة بين الكروت */
+}
+
+/* =========================================
+   3. تنسيق حالة عدم وجود منتجات (Empty State)
+   ========================================= */
+.no-products {
+  /* بنخليها تاخد عرض الشبكة كلها عشان تظهر في النص */
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  background-color: #f9f9f9;
+  border: 2px dashed #ddd;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.no-products p {
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+/* تنسيق زرار "View All Products" */
+.no-products a {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #0d6efd;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.no-products a:hover {
+  background-color: #0b5ed7;
+}
+
+/* =========================================
+   4. التجاوب مع الموبايل (Responsive)
+   ========================================= */
+@media (max-width: 576px) {
+  .products-grid {
+    grid-template-columns: 1fr; /* كارت واحد في السطر */
+  }
+
+  .page-title {
+    font-size: 2rem;
+  }
+
+  .no-products {
+    padding: 40px 10px;
+  }
+}

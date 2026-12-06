@@ -1,11 +1,4 @@
-export interface subcategory {
-  _id: string;
-  name: string;
-  slug: string;
-  category: string;
-  isActive: boolean;
-  isDeleted: boolean;
-}
+import { ISubcategory } from "./subcateogy.model";
 
 export interface IProduct {
   _id: string;
@@ -14,15 +7,12 @@ export interface IProduct {
   price: number;
   stockQty: number;
   img: string;
-  subcategory: subcategory;
+  subcategory: ISubcategory;
   isAvailable: boolean;
   season: string;
   isNewArrival: boolean;
   isBestSeller: boolean;
-  isDeleted: false;
+  isDeleted: boolean;
 }
 
-export interface IProductRes {
-  message: string;
-  data: IProduct[];
-}
+

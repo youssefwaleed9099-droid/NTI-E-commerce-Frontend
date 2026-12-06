@@ -1,1 +1,76 @@
-<p>home works!</p>
+<div class="hero-section text-center text-white py-5 bg-primary">
+  <div class="container">
+    <h1 class="display-4">Welcome to Our Store</h1>
+    <p class="lead">Discover the latest trends in casual wear</p>
+    <a routerLink="/products-list" class="btn btn-light btn-lg mt-3">Shop Now</a>
+  </div>
+</div>
+
+<div class="container mt-5">
+  <h2 class="text-center mb-4">Shop by Category</h2>
+  <div class="row justify-content-center">
+    @for (category of categories; track category._id) {
+      <div class="col-md-4 col-sm-6 mb-3">
+        <a
+          [routerLink]="['/products-list']"
+          [queryParams]="{ category: category.slug }"
+          class="category-card text-decoration-none"
+        >
+          <div class="card bg-light text-center p-4 shadow-sm h-100">
+            <h3 class="text-dark">{{ category.name }}</h3>
+          </div>
+        </a>
+      </div>
+    }
+  </div>
+</div>
+
+<div class="container mt-5">
+  <h2 class="text-center mb-4">New Arrivals</h2>
+  <div class="row">
+    @for (product of newArrivals; track product._id) {
+      <div class="col-md-3 col-sm-6 mb-4">
+        <app-product [myProduct]="product"></app-product>
+      </div>
+    }
+  </div>
+  <div class="text-center mt-3">
+    <a routerLink="/products-list" class="btn btn-outline-primary">See All Products</a>
+  </div>
+</div>
+
+<div class="container mt-5">
+  <h2 class="text-center mb-4">Best Sellers</h2>
+  <div class="row">
+    @for (product of bestSellers; track product._id) {
+      <div class="col-md-3 col-sm-6 mb-4">
+        <app-product [myProduct]="product"></app-product>
+      </div>
+    }
+  </div>
+</div>
+
+<div class="container mt-5 mb-5">
+  <h2 class="text-center mb-4">What Our Customers Say</h2>
+  <div class="row justify-content-center">
+    @for (testimonial of testmonials; track testimonial._id) {
+      <div class="col-md-4 mb-3">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body text-center">
+            <h5 class="card-title">{{ testimonial.name }}</h5>
+            <p class="text-warning">
+              @for (star of [1, 2, 3, 4, 5]; track $index) {
+                @if (star <= testimonial.rank) {
+                  ★
+                } @else {
+                  ☆
+                }
+              }
+            </p>
+            <p class="card-text">"{{ testimonial.message }}"</p>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

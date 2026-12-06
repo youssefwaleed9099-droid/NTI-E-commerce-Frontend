@@ -1,1 +1,20 @@
-<p>products works!</p>
+<div class="products-page">
+  <h1 class="page-title">
+    @if (categoryName === 'All Products') {
+      Our Products
+    } @else {
+      {{ categoryName }}
+    }
+  </h1>
+
+  <div class="products-grid">
+    @for (product of products; track product._id) {
+      <app-product [myProduct]="product"></app-product>
+    } @empty {
+      <div class="no-products">
+        <p>No products found in this category.</p>
+        <a routerLink="/products-list">View All Products</a>
+      </div>
+    }
+  </div>
+</div>
