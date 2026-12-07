@@ -9,8 +9,10 @@ export class ProductService {
   private _http = inject(HttpClient);
   private _apiURL = env.apiURL + 'products';
 
-  getAllProducts() {
-    return this._http.get<IResponse<IProduct[]>>(this._apiURL);
+  getAllProducts(includeDeleted: boolean = false) {
+    return this._http.get<IResponse<IProduct[]>>(
+      `${this._apiURL}?includeDeleted=${includeDeleted}`,
+    );
   }
 
   getProductById(id: string) {
@@ -18,14 +20,14 @@ export class ProductService {
   }
 
   getProductByCategory(slug: string) {
-    return this._http.get<IResponse<IProduct[]>>(`${this._apiURL}?category=${slug}`)
+    return this._http.get<IResponse<IProduct[]>>(`${this._apiURL}?category=${slug}`);
   }
 
-  addProduct(productData: IProduct, id: string) {
-    return this._http.post(`${this._apiURL}/${id}`, productData);
+  addProduct(productData: FormData) {
+    return this._http.post(`${this._apiURL}`, productData);
   }
 
-  updateProduct(id: string, productData: IProduct) {
+  updateProduct(id: string, productData: FormData) {
     return this._http.put(`${this._apiURL}/${id}`, productData);
   }
 

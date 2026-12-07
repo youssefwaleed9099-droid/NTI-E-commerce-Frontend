@@ -1,1 +1,95 @@
-<p>products works!</p>
+<div class="dashboard-products-container">
+  <!-- 1. الهيدر وزرار الإضافة -->
+  <div class="header-section">
+    <h2>Products Management</h2>
+    <button class="btn btn-primary" (click)="isAdding = !isAdding; cancelEdit()">
+      {{ isAdding ? 'Cancel' : '+ Add New Product' }}
+    </button>
+  </div>
+
+  <!-- 2. الفورم (بيظهر للإضافة أو التعديل) -->
+  @if (isAdding || editingProductId) {
+    <div class="form-container">
+      <h3>{{ editingProductId ? 'Edit Product' : 'Add New Product' }}</h3>
+
+      <!-- ربط الفورم بالـ FormGroup -->
+      <form [formGroup]="ProductForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label>Product Name</label>
+          <input type="text" formControlName="name" placeholder="Enter product name" />
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea formControlName="desc" placeholder="Enter description"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Price</label>
+          <input type="number" formControlName="price" placeholder="0.00" />
+        </div>
+
+        <div class="form-group">
+          <label>Stock Quantity</label>
+          <input type="number" formControlName="stockQty" placeholder="0" />
+        </div>
+
+        <div class="form-group">
+          <label>Season</label>
+          <select formControlName="season">
+            <option value="Summer">Summer</option>
+            <option value="Winter">Winter</option>
+            <option value="All">All</option>
+          </select>
+        </div>
+
+        <!-- ملاحظة: الـ subcategory هنا محتاج يبقى فيه ID صح -->
+        <div class="form-group">
+          <label>Subcategory Name</label>
+          <input type="text" formControlName="subcategory" placeholder="Enter Subcategory Name" />
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label> <input type="checkbox" formControlName="isNewArrival" /> New Arrival </label>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label> <input type="checkbox" formControlName="isBestSeller" /> Best Seller </label>
+        </div>
+
+        <!-- حقل الصورة (مش مربوط بـ FormControl، بنجيبه بالـ ID) -->
+        <div class="form-group">
+          <label>Image</label>
+          <input type="file" id="productImg" />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-success">
+            {{ editingProductId ? 'Update Product' : 'Save Product' }}
+          </button>
+          <button type="button" class="btn btn-secondary" (click)="cancelEdit(); isAdding = false">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+
+  <!-- 3. شبكة المنتجات -->
+  <div class="products-grid">
+    @for (product of products; track product._id) {
+      <div class="product-wrapper">
+        <!-- كارت المنتج -->
+        <app-product [myProduct]="product"></app-product>
+
+        <!-- أزرار التحكم -->
+        <div class="admin-actions">
+          <button class="btn btn-sm btn-warning" (click)="editProduct(product)">Edit</button>
+          <button class="btn btn-sm btn-danger" (click)="deleteProduct(product._id)">Delete</button>
+        </div>
+      </div>
+    } @empty {
+      <p>No products found.</p>
+    }
+  </div>
+</div>
