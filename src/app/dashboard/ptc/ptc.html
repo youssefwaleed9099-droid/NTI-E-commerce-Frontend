@@ -1,0 +1,70 @@
+<div class="ptc-container">
+  <div class="ptc-header">
+    <h2>Pages Management (PTC)</h2>
+    <p>Manage Privacy, Terms, and Copyrights pages.</p>
+  </div>
+
+  <div class="ptc-list">
+    @for (item of ptc; track item._id) {
+      <div class="ptc-card">
+        <div class="ptc-card-header">
+          <h3 class="ptc-title">
+            @if (item.slug.toLowerCase().includes('privacy')) {
+              Privacy Policy
+            } @else if (item.slug.toLowerCase().includes('terms')) {
+              Terms & Conditions
+            } @else if (item.slug.toLowerCase().includes('copyright')) {
+              Copyrights
+            } @else {
+              {{ item.slug | titlecase }}
+            }
+          </h3>
+
+          <!-- أزرار التحكم -->
+          <div class="ptc-actions">
+            <button class="btn-update" (click)="editPtc(item)">Update</button>
+          </div>
+        </div>
+
+        <div class="ptc-card-body">
+          <p>{{ item.content }}</p>
+        </div>
+      </div>
+    } @empty {
+      <div class="no-ptc">
+        <p>No pages found. Add a new page below.</p>
+      </div>
+    }
+  </div>
+</div>
+
+<div class="form-wrapper">
+  <form [formGroup]="ptcForm" (ngSubmit)="onSubmit()" class="ptc-form-container">
+    <h3 class="form-title">{{ editPtcById ? 'Update Page' : 'Add New Page' }}</h3>
+
+    <div class="form-group">
+      <label for="slug">Page Slug (e.g., privacy, terms)</label>
+      <input type="text" id="slug" formControlName="slug" placeholder="Enter slug" />
+    </div>
+
+    <div class="form-group">
+      <label for="content">Page Content</label>
+      <textarea
+        id="content"
+        formControlName="content"
+        rows="5"
+        placeholder="Enter content"
+      ></textarea>
+    </div>
+
+    <div class="submit-button">
+      <button type="submit" class="submit-btn" [disabled]="ptcForm.invalid">
+        {{ editPtcById ? 'Update Page' : 'Add Page' }}
+      </button>
+
+      @if (editPtcById) {
+        <button type="button" class="cancel-btn" (click)="cancelEdit()">Cancel</button>
+      }
+    </div>
+  </form>
+</div>

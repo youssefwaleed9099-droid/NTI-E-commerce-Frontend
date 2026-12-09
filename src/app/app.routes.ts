@@ -10,6 +10,7 @@ import { Faq as LayoutFaq } from './layout/faq/faq';
 import { Home as LayoutHome } from './layout/home/home';
 import { Login as LayoutLogin } from './layout/login/login';
 import { Products as LayoutProducts } from './layout/products/products';
+import { ProductDetails } from './layout/products/product-details/product-details';
 import { Ptc as LayoutPTC } from './layout/ptc/ptc';
 import { Register as LayoutRegister } from './layout/register/register';
 import { UserProfile } from './layout/user-profile/user-profile';
@@ -26,10 +27,11 @@ import { Subcategory } from './dashboard/subcategory/subcategory';
 import { OrdersManagement } from './dashboard/orders-management/orders-management';
 import { Users } from './dashboard/users/users';
 import { Reports } from './dashboard/reports/reports';
+import { Ptc as DashboardPTC } from './dashboard/ptc/ptc';
+import { Faq as DashboardFaq } from './dashboard/faq/faq';
 
 // ==================== Not Found Route  ====================
 import { NotFound } from './not-found/not-found';
-import { ProductDetails } from './layout/products/product-details/product-details';
 
 export const routes: Routes = [
   // ================= Layout Routes =================
@@ -49,6 +51,7 @@ export const routes: Routes = [
       { path: 'contact', component: LayoutContact },
       { path: 'faq', component: LayoutFaq },
       { path: 'ptc', component: LayoutPTC },
+      {path: 'ptc/:slug', component: LayoutPTC}
     ],
   },
   //   ================= Dashboard Routes =================
@@ -67,6 +70,8 @@ export const routes: Routes = [
       { path: 'reports', component: Reports },
       { path: 'testmonials', component: TestmonilasManagement },
       { path: 'contact', component: DashboardContact },
+      { path: 'ptc', component: DashboardPTC },
+      { path: 'faq', component: DashboardFaq },
     ],
   },
   { path: '**', component: NotFound },

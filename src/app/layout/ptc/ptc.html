@@ -1,1 +1,26 @@
-<p>ptc works!</p>
+<div class="ptc-container">
+  @if (ptc) {
+    <div class="ptc-card">
+      <div class="ptc-card-header">
+        <h2 class="ptc-title">
+          @if (ptc.slug.toLowerCase().includes('privacy')) {
+            Privacy Policy
+          } @else if (ptc.slug.toLowerCase().includes('terms')) {
+            Terms & Conditions
+          } @else if (ptc.slug.toLowerCase().includes('copyright')) {
+            Copyrights
+          } @else {
+            {{ ptc.slug | titlecase }}
+          }
+        </h2>
+      </div>
+      <div class="ptc-card-body">
+        <p>{{ ptc.content }}</p>
+      </div>
+    </div>
+  } @else {
+    <div class="no-ptc">
+      <p>Page not found or loading...</p>
+    </div>
+  }
+</div>

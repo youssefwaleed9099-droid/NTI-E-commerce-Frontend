@@ -1,0 +1,52 @@
+<div class="faq-container">
+  <div class="faq-header">
+    <h2>Frequently Asked Questions</h2>
+  </div>
+
+  <div class="faq-list">
+    @for (faq of faqs; track faq._id) {
+      <div class="faq-item-wrapper">
+        <details class="faq-item">
+          <summary class="faq-question">
+            {{ faq.question }}
+          </summary>
+          <div class="faq-answer">
+            <p>{{ faq.answer }}</p>
+          </div>
+        </details>
+
+        <div class="faq-actions">
+          <button class="btn-update" (click)="editFaq(faq)">Update</button>
+          <button class="btn-delete" (click)="deleteFaq(faq._id)">Delete</button>
+        </div>
+      </div>
+    } @empty {
+      <div class="no-faqs">
+        <p>No FAQs available at the moment.</p>
+      </div>
+    }
+  </div>
+</div>
+
+<form [formGroup]="faqForm" (ngSubmit)="onSubmit()" class="faq-form-container">
+  <h3 class="form-title">{{ editFaqById ? 'Update FAQ' : 'Add New FAQ' }}</h3>
+
+  <div class="question-div">
+    <label for="question">Question</label>
+    <input type="text" id="question" formControlName="question" placeholder="Enter a question" />
+  </div>
+
+  <div class="answer-div">
+    <label for="answer">Answer</label>
+    <input type="text" id="answer" formControlName="answer" placeholder="Enter an answer" />
+  </div>
+
+  <div class="submit-button">
+    <button type="submit" class="submit-btn" [disabled]="faqForm.invalid">
+      {{ editFaqById ? 'Update FAQ' : 'Submit' }}
+    </button>
+    @if (editFaqById) {
+      <button type="button" class="cancel-btn" (click)="cancelFaqEdit()">Cancel</button>
+    }
+  </div>
+</form>

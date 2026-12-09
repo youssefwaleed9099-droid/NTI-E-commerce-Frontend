@@ -1,3 +1,6 @@
+/* =========================================
+   1. تنسيق الحاوية الرئيسية
+   ========================================= */
 .dashboard-users-container {
   max-width: 1200px;
   margin: 0 auto;
@@ -6,6 +9,7 @@
   min-height: 100vh;
 }
 
+/* الهيدر */
 .header-section {
   display: flex;
   justify-content: space-between;
@@ -19,60 +23,109 @@
   font-size: 1.8rem;
   color: #333;
   margin: 0;
+  font-weight: 700;
 }
 
+/* =========================================
+   2. تنسيق الجدول (Table)
+   ========================================= */
 .table-responsive {
-  overflow-x: auto;
+  overflow-x: auto; /* عشان يبقى فيه Scroll أفقي في الموبايل */
   background-color: #fff;
   border-radius: 10px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eaeaea;
 }
 
 .users-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 800px;
+  min-width: 800px; /* أقل عرض عشان الجدول ميتكسرش */
 }
 
 .users-table th,
 .users-table td {
-  padding: 15px;
+  padding: 15px 20px;
   text-align: left;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid #f1f1f1;
+  vertical-align: middle; /* عشان المحتوى يبقى في نص الخانة */
 }
 
 .users-table th {
-  background-color: #f1f3f5;
-  color: #333;
-  font-weight: 600;
-  font-size: 0.95rem;
-}
-
-.users-table tr:hover {
   background-color: #f8f9fa;
+  color: #495057;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
+.users-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.users-table tbody tr:hover {
+  background-color: #f9fbfd; /* لون خفيف عند الوقوف على الصف */
+}
+
+.users-table tbody tr:last-child td {
+  border-bottom: none; /* شيل الخط من آخر صف */
+}
+
+/* =========================================
+   3. تنسيق الـ Role Badge
+   ========================================= */
 .badge {
-  padding: 5px 10px;
+  padding: 6px 12px;
   border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.8rem;
+  font-weight: 700;
   text-transform: capitalize;
+  display: inline-block;
 }
 
 .admin-badge {
-  background-color: #dc3545;
-  color: white;
+  background-color: #ffe5e5;
+  color: #dc3545;
+  border: 1px solid #ffcccc;
 }
 
 .user-badge {
-  background-color: #0d6efd;
-  color: white;
+  background-color: #e5f0ff;
+  color: #0d6efd;
+  border: 1px solid #cce0ff;
 }
+
+/* =========================================
+   4. تنسيق زرار الحذف (Delete)
+   ========================================= */
+.btn-delete {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(220, 53, 69, 0.2);
+}
+
+.btn-delete:hover {
+  background-color: #c82333;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+}
+
+.btn-delete:active {
+  transform: translateY(0);
+}
+
 
 .no-users {
   text-align: center;
-  padding: 50px;
+  padding: 60px 20px;
   background-color: #fff;
   border-radius: 10px;
   border: 2px dashed #ddd;

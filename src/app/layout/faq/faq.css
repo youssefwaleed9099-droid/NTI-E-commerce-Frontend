@@ -1,0 +1,114 @@
+/* الحاوية الرئيسية */
+.faq-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.faq-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.faq-header h2 {
+  font-size: 2.2rem;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.faq-header p {
+  color: #666;
+  font-size: 1.1rem;
+}
+
+/* قائمة الأسئلة */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* كل عنصر FAQ */
+.faq-item {
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.faq-item[open] {
+  border-color: #0d6efd;
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.1);
+}
+
+/* السؤال (اللي بيتضغط عليه) */
+.faq-question {
+  padding: 20px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #333;
+  cursor: pointer;
+  list-style: none; /* شيل السهم الافتراضي */
+  position: relative;
+  user-select: none;
+}
+
+/* شيل السهم الافتراضي من المتصفحات */
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+/* ضيف أيقونة + و - */
+.faq-question::after {
+  content: '+';
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  color: #0d6efd;
+  transition: transform 0.3s ease;
+}
+
+/* لما يفتح، الأيقونة تبقى - */
+.faq-item[open] .faq-question::after {
+  content: '-';
+}
+
+/* لما يفتح، السؤال لونه يبقى أزرق */
+.faq-item[open] .faq-question {
+  color: #0d6efd;
+  border-bottom: 1px solid #eee;
+}
+
+/* الإجابة */
+.faq-answer {
+  padding: 20px;
+  color: #555;
+  line-height: 1.6;
+  background-color: #fcfcfc;
+  animation: fadeIn 0.4s ease;
+}
+
+/* تأثير الظهور */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* حالة عدم وجود أسئلة */
+.no-faqs {
+  text-align: center;
+  padding: 40px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  color: #777;
+}

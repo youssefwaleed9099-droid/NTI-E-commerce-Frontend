@@ -7,9 +7,10 @@ import { RouterLink } from '@angular/router';
 import { IProduct } from '../../core/models/product.model';
 import { ICategory } from '../../core/models/category.model';
 import { ITestmonials } from '../../core/models/testmonials.model';
+import { Faq } from '../faq/faq';
 
 @Component({
-  imports: [Product, RouterLink],
+  imports: [Product, RouterLink, Faq],
   selector: 'app-home',
   styleUrl: './home.css',
   templateUrl: './home.html',

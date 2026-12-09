@@ -1,1 +1,75 @@
-<p>category works!</p>
+<div class="category-container">
+  <div class="header-section">
+    <h2>Categories Management</h2>
+    <button class="btn btn-primary" (click)="cancelEdit()">+ Add New Category</button>
+  </div>
+
+  <div class="form-container">
+    <h3>{{ editCategoryById ? 'Edit Category' : 'Add New Category' }}</h3>
+
+    <form [formGroup]="categoryForm" (ngSubmit)="onSubmit()">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Category Name</label>
+          <input type="text" formControlName="name" placeholder="e.g. Men, Women, Kids" />
+        </div>
+
+        <div class="form-group">
+          <label>Slug</label>
+          <input type="text" formControlName="slug" placeholder="e.g. men, women, kids" />
+        </div>
+      </div>
+
+      <div class="form-group checkbox-group">
+        <label> <input type="checkbox" formControlName="isActive" /> Active </label>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-success" [disabled]="categoryForm.invalid">
+          {{ editCategoryById ? 'Update Category' : 'Save Category' }}
+        </button>
+
+        @if (editCategoryById) {
+          <button type="button" class="btn btn-secondary" (click)="cancelEdit()">Cancel</button>
+        }
+      </div>
+    </form>
+  </div>
+
+  <!-- 2. الجدول -->
+  <div class="table-responsive">
+    <table class="category-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Slug</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (cat of categroy; track cat._id; let i = $index) {
+          <tr>
+            <td>{{ i + 1 }}</td>
+            <td>{{ cat.name }}</td>
+            <td>{{ cat.slug }}</td>
+            <td>
+              <span class="badge" [class.active]="cat.isActive" [class.inactive]="!cat.isActive">
+                {{ cat.isActive ? 'Active' : 'Inactive' }}
+              </span>
+            </td>
+            <td>
+              <button class="btn-action edit" (click)="updateCategory(cat)">Edit</button>
+              <button class="btn-action delete" (click)="deleteCategory(cat._id)">Delete</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="no-data">No categories found.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

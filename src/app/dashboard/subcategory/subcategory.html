@@ -1,1 +1,80 @@
-<p>subcategory works!</p>
+<div class="subcategory-container">
+  <div class="header-section">
+    <h2>Subcategories Management</h2>
+    <button class="btn btn-primary" (click)="cancelEdit()">+ Add New Subcategory</button>
+  </div>
+
+  <div class="form-container">
+    <h3>{{ editSubcategoryById ? 'Edit Subcategory' : 'Add New Subcategory' }}</h3>
+
+    <form [formGroup]="subcategoryForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Subcategory Name</label>
+        <input type="text" formControlName="name" placeholder="e.g. Pants, Shirts" />
+      </div>
+
+      <div class="form-group">
+        <label>Slug</label>
+        <input type="text" formControlName="slug" placeholder="e.g. pants, shirts" />
+      </div>
+
+      <div class="form-group">
+        <label>Parent Category</label>
+        <!-- بما إننا عدلنا الباك إند ياخد الاسم، هنخلي الأدمن يكتب الاسم -->
+        <input type="text" formControlName="category" placeholder="e.g. Men, Women" />
+      </div>
+
+      <div class="form-group checkbox-group">
+        <label> <input type="checkbox" formControlName="isActive" /> Active </label>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-success" [disabled]="subcategoryForm.invalid">
+          {{ editSubcategoryById ? 'Update Subcategory' : 'Save Subcategory' }}
+        </button>
+
+        @if (editSubcategoryById) {
+          <button type="button" class="btn btn-secondary" (click)="cancelEdit()">Cancel</button>
+        }
+      </div>
+    </form>
+  </div>
+
+  <div class="table-responsive">
+    <table class="subcategory-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Slug</th>
+          <th>Category</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (sub of subcategory; track sub._id; let i = $index) {
+          <tr>
+            <td>{{ i + 1 }}</td>
+            <td>{{ sub.name }}</td>
+            <td>{{ sub.slug }}</td>
+            <td>{{ sub.category?.name || sub.category }}</td>
+            <td>
+              <span class="badge" [class.active]="sub.isActive" [class.inactive]="!sub.isActive">
+                {{ sub.isActive ? 'Active' : 'Inactive' }}
+              </span>
+            </td>
+            <td>
+              <button class="btn-action edit" (click)="editSubcategory(sub)">Edit</button>
+              <button class="btn-action delete" (click)="deleteSubcategory(sub._id)">Delete</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="no-data">No subcategories found.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

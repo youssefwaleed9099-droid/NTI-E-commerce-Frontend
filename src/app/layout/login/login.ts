@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, Inject, inject } from '@angular/core';
 import { AuthService } from '../../core/services/auth/auth-service';
 import { FormsModule, NgForm } from '@angular/forms';
 

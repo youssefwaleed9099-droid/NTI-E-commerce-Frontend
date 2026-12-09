@@ -3,13 +3,11 @@ import { inject, Service } from '@angular/core';
 import { env } from '../../../../../environment/env';
 import { IProduct } from '../../models/product.model';
 import { IResponse } from '../../models/response.model';
-import { AuthService } from '../auth/auth-service';
 
 @Service()
 export class ProductService {
   private _http = inject(HttpClient);
   private _apiURL = env.apiURL + 'products';
-  private authService = inject(AuthService);
 
   getAllProducts(includeDeleted: boolean = false) {
     return this._http.get<IResponse<IProduct[]>>(

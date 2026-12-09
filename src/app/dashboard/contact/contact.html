@@ -1,1 +1,59 @@
-<p>contact works!</p>
+<div class="dashboard-contact-container">
+  <div class="header-section">
+    <h2>Contact Messages</h2>
+  </div>
+
+  <div class="table-responsive">
+    <table class="contact-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Message</th>
+          <th>Date</th>
+          <th>Seen</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (contact of contacts; track contact._id; let i = $index) {
+          <tr [class.unseen]="!contact.isSeen">
+            <td>{{ i + 1 }}</td>
+            <td>{{ contact.name }}</td>
+            <td>{{ contact.email }}</td>
+            <td class="message-cell">{{ contact.message }}</td>
+            <td>{{ contact.createdAt | date: 'short' }}</td>
+
+            <!-- Checkbox للـ isSeen -->
+            <td>
+              <input
+                type="checkbox"
+                [checked]="contact.isSeen"
+                (change)="toggleSeen(contact._id, !contact.isSeen)"
+              />
+            </td>
+
+            <!-- Select للـ Status -->
+            <td>
+              <select
+                class="status-select"
+                [value]="contact.status"
+                (change)="updateStatus(contact._id, $event)"
+              >
+                <option value="Pending">Pending</option>
+                <option value="Replied">Replied</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="7" class="no-data">No messages found.</td>
+          </tr>
+        }
+      </tbody>
+      <!-- <button type="button" (click)="deleteMessage()">Delete Contact</button> -->
+    </table>
+  </div>
+</div>

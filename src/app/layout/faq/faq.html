@@ -1,1 +1,23 @@
-<p>faq works!</p>
+<div class="faq-container">
+  <div class="faq-header">
+    <h2>Frequently Asked Questions</h2>
+    <p>Find answers to common questions about our store.</p>
+  </div>
+
+  <div class="faq-list">
+    @for (faq of faqs; track faq._id) {
+      <details class="faq-item">
+        <summary class="faq-question">
+          {{ faq.question }}
+        </summary>
+        <div class="faq-answer">
+          <p>{{ faq.answer }}</p>
+        </div>
+      </details>
+    } @empty {
+      <div class="no-faqs">
+        <p>No FAQs available at the moment.</p>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,104 @@
+/* =========================================
+   1. الحاوية الرئيسية للصفحة
+   ========================================= */
+.ptc-container {
+  max-width: 900px; /* عرض مناسب للقراءة (مش عريض أوي) */
+  margin: 50px auto;
+  padding: 0 20px;
+  min-height: 60vh; /* عشان الفوتر ميروحش فوق لو الصفحة قصيرة */
+}
+
+/* =========================================
+   2. كارت المقالة
+   ========================================= */
+.ptc-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06); /* ظل ناعم */
+  overflow: hidden;
+  border: 1px solid #eaeaea;
+  animation: fadeIn 0.5s ease-in-out; /* تأثير ظهور ناعم */
+}
+
+/* =========================================
+   3. رأس المقالة (العنوان)
+   ========================================= */
+.ptc-card-header {
+  background-color: #f8f9fa;
+  padding: 30px 40px;
+  border-bottom: 2px solid #0d6efd; /* خط أزرق يفصل العنوان عن المحتوى */
+}
+
+.ptc-title {
+  margin: 0;
+  font-size: 2rem;
+  color: #2c3e50;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================
+   4. محتوى المقالة (النص)
+   ========================================= */
+.ptc-card-body {
+  padding: 40px;
+  color: #444;
+  font-size: 1.1rem;
+  line-height: 1.8; /* مسافة مريحة بين السطور */
+}
+
+.ptc-card-body p {
+  margin: 0;
+  /* دي أهم خاصية عشان تحافظ على الأسطر الجديدة اللي جاية من الداتابيز */
+  white-space: pre-line;
+}
+
+/* =========================================
+   5. حالة عدم وجود صفحة (404)
+   ========================================= */
+.no-ptc {
+  text-align: center;
+  padding: 80px 20px;
+  background-color: #fff;
+  border-radius: 12px;
+  border: 2px dashed #ccc;
+  color: #777;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+/* =========================================
+   6. تأثير الظهور (Fade In)
+   ========================================= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   7. التجاوب مع الموبايل (Responsive)
+   ========================================= */
+@media (max-width: 768px) {
+  .ptc-container {
+    margin: 30px auto;
+  }
+
+  .ptc-card-header {
+    padding: 20px;
+  }
+
+  .ptc-title {
+    font-size: 1.6rem;
+  }
+
+  .ptc-card-body {
+    padding: 20px;
+    font-size: 1rem;
+  }
+}
