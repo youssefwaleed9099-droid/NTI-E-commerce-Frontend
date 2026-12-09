@@ -1,0 +1,125 @@
+/* =========================================
+   1. الحاوية الرئيسية (توسيط الفورم)
+   ========================================= */
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: calc(100vh - 150px); /* عشان ياخد طول الشاشة ماعدا الـ Header والـ Footer */
+  padding: 40px 20px;
+  background-color: #f8f9fa; /* لون خلفية فاتح */
+}
+
+/* العنوان */
+h1 {
+  font-size: 2.5rem;
+  color: #333;
+  margin-bottom: 30px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* =========================================
+   2. تنسيق الفورم (كارت)
+   ========================================= */
+form {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 600px; /* أقصى عرض للفورم */
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); /* ظل خفيف */
+  border: 1px solid #eaeaea;
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* مسافة بين كل حقل والتاني */
+}
+
+/* =========================================
+   3. تنسيق الحقول
+   ========================================= */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 1rem;
+  color: #495057;
+  background-color: #f8f9fa;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  outline: none;
+  box-sizing: border-box; /* عشان الـ padding ميزودش العرض */
+  font-family: inherit; /* عشان الـ textarea ياخد نفس خط الصفحة */
+}
+
+/* تخصيص الـ textarea */
+.form-group textarea {
+  min-height: 120px; /* ارتفاع مناسب للرسالة */
+  resize: vertical; /* يسمح للمستخدم يكبر الطول بس */
+}
+
+/* تأثير لما المستخدم يدوس على الحقل */
+.form-group input:focus,
+.form-group textarea:focus {
+  background-color: #fff;
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.15);
+}
+
+/* =========================================
+   4. زرار الإرسال
+   ========================================= */
+button[type='submit'] {
+  background-color: #0d6efd;
+  color: white;
+  border: none;
+  padding: 14px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    transform 0.1s ease;
+  margin-top: 10px;
+}
+
+button[type='submit']:hover:not(:disabled) {
+  background-color: #0b5ed7;
+}
+
+button[type='submit']:active:not(:disabled) {
+  transform: scale(0.98); /* تأثير عند الضغط */
+}
+
+button[type='submit']:disabled {
+  background-color: #a0c4ff;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* =========================================
+   5. التجاوب مع الموبايل
+   ========================================= */
+@media (max-width: 576px) {
+  form {
+    padding: 25px 20px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+}

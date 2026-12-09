@@ -1,1 +1,19 @@
-<p>contact works!</p>
+<h1>Contact Us</h1>
+
+<form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+  <div class="form-group">
+    <label>Name</label>
+    <input type="text" formControlName="name" placeholder="Enter your name" />
+  </div>
+
+  <div class="form-group">
+    <label>Email</label>
+    <input type="email" formControlName="email" placeholder="Enter your email" />
+  </div>
+
+  <div class="form-group">
+    <textarea formControlName="message"></textarea>
+  </div>
+
+  <button type="submit" [disabled]="contactForm.invalid">Send Message</button>
+</form>

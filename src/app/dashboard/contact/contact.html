@@ -14,6 +14,8 @@
           <th>Date</th>
           <th>Seen</th>
           <th>Status</th>
+          <th>Actions</th>
+          <!-- عمود جديد -->
         </tr>
       </thead>
       <tbody>
@@ -46,14 +48,18 @@
                 <option value="Rejected">Rejected</option>
               </select>
             </td>
+
+            <!-- زرار الحذف -->
+            <td>
+              <button class="btn-delete" (click)="deleteMessage(contact._id)">Delete</button>
+            </td>
           </tr>
         } @empty {
           <tr>
-            <td colspan="7" class="no-data">No messages found.</td>
+            <td colspan="8" class="no-data">No messages found.</td>
           </tr>
         }
       </tbody>
-      <!-- <button type="button" (click)="deleteMessage()">Delete Contact</button> -->
     </table>
   </div>
 </div>

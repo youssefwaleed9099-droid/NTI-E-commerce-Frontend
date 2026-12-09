@@ -32,6 +32,9 @@ import { Faq as DashboardFaq } from './dashboard/faq/faq';
 
 // ==================== Not Found Route  ====================
 import { NotFound } from './not-found/not-found';
+import { adminGuardGuard } from './core/guards/admin-guard-guard';
+import { authGuardGuard } from './core/guards/auth-guard-guard';
+import { matchGuardGuard } from './core/guards/match-guard-guard';
 
 export const routes: Routes = [
   // ================= Layout Routes =================
@@ -45,13 +48,19 @@ export const routes: Routes = [
       { path: 'home', component: LayoutHome },
       { path: 'products-list', component: LayoutProducts },
       { path: 'products-list/:id', component: ProductDetails },
-      { path: 'profile', component: UserProfile },
+      // { path: 'profile', component: UserProfile, canActivate: [authGuardGuard] },
+      {
+        path: 'profile',
+        loadComponent: () =>
+          import('./layout/user-profile/user-profile').then((c) => c.UserProfile),
+        canMatch: [matchGuardGuard]
+      },
       { path: 'cart', component: LayoutCart },
       { path: 'checkout', component: LayoutCheckout },
       { path: 'contact', component: LayoutContact },
       { path: 'faq', component: LayoutFaq },
       { path: 'ptc', component: LayoutPTC },
-      {path: 'ptc/:slug', component: LayoutPTC}
+      { path: 'ptc/:slug', component: LayoutPTC },
     ],
   },
   //   ================= Dashboard Routes =================
@@ -59,6 +68,7 @@ export const routes: Routes = [
   {
     path: 'dashboard',
     component: Dashboard,
+    canActivate: [adminGuardGuard],
     children: [
       { path: '', redirectTo: 'home', pathMatch: 'full' },
       { path: 'home', component: DashboardHome },
