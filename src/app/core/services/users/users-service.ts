@@ -21,6 +21,10 @@ export class UsersService {
     return this._http.get<IResponse<IUser>>(`${this._apiURL}/${id}`);
   }
 
+  getUserProfile() {
+    return this._http.get<IResponse<IUser>>(`${this._apiURL}/profile/me`)
+  }
+
   updateUser(id: string, userData: Partial<IUser>) {
     return this._http.put<IResponse<IUser>>(`${this._apiURL}/${id}`, userData);
   }

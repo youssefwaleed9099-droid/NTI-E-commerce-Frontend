@@ -1,1 +1,61 @@
-<p>testmonilas-management works!</p>
+<div class="dashboard-testimonials-container">
+  <div class="header-section">
+    <h2>Testimonials Management</h2>
+  </div>
+
+  <div class="table-responsive">
+    <table class="testimonials-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Rank</th>
+          <th>Message</th>
+          <th>Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (testimonial of testimonials; track testimonial._id; let i = $index) {
+          <tr>
+            <td>{{ i + 1 }}</td>
+            <td>{{ testimonial.name }}</td>
+
+            <!-- عرض النجوم -->
+            <td>
+              <div class="stars-display">
+                @for (star of [1, 2, 3, 4, 5]; track $index) {
+                  <span [class.filled]="star <= testimonial.rank">★</span>
+                }
+              </div>
+            </td>
+
+            <td class="message-cell">{{ testimonial.message }}</td>
+
+            <td>{{ testimonial.createdAt | date: 'short' }}</td>
+
+            <!-- Select لتغيير الحالة -->
+            <td>
+              <select
+                class="status-select"
+                [value]="testimonial.status"
+                (change)="updateStatus(testimonial._id, $event)"
+                [class.pending]="testimonial.status === 'Pending'"
+                [class.accepted]="testimonial.status === 'Accepted'"
+                [class.rejected]="testimonial.status === 'Rejected'"
+              >
+                <option value="Pending">Pending</option>
+                <option value="Accepted">Accepted</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="no-data">No testimonials found.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -4,7 +4,7 @@ export interface ILoginData {
 }
 
 export interface IDecodedToekn {
-  _id: string;
+  id: string;
   name: string;
   role: string;
   exp: number;

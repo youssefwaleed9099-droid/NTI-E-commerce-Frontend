@@ -22,6 +22,6 @@ export class TestmonilasServices {
   }
 
   updateTestmonial(id: string, status: string) {
-    return this._http.put<IResponse<ITestmonials>>(`${this._apiURL}/${id}`, { status });
+    return this._http.put<IResponse<ITestmonials>>(`${this._apiURL}/admin/${id}`, { status });
   }
 }

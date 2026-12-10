@@ -1,1 +1,130 @@
-<p>user-profile works!</p>
+<div class="profile-container">
+  <div class="profile-card">
+    <div class="card-header">
+      <h2>Account Information</h2>
+    </div>
+
+    <form [formGroup]="userForm" (ngSubmit)="onSubmitUser()" class="profile-form">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" formControlName="username" placeholder="Enter username" />
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" formControlName="email" placeholder="Enter email" />
+      </div>
+
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="text" formControlName="phone" placeholder="Enter phone number" />
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-save" [disabled]="userForm.invalid">Save Changes</button>
+        <button type="button" class="btn-cancel" (click)="cancelUserEdit()">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- 2. قسم العناوين -->
+  <div class="profile-card">
+    <div class="card-header">
+      <h2>My Addresses</h2>
+    </div>
+
+    <form [formGroup]="addressForm" (ngSubmit)="onSubmitAddress()" class="address-form">
+      <h3>{{ editAddressById ? 'Edit Address' : 'Add New Address' }}</h3>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Label (e.g., Home, Work)</label>
+          <input type="text" formControlName="label" placeholder="Enter label" />
+        </div>
+
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="text" formControlName="phone" placeholder="Enter phone" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Address Details</label>
+        <input type="text" formControlName="addressText" placeholder="Enter full address" />
+      </div>
+
+      <div class="form-group checkbox-group">
+        <label>
+          <input type="checkbox" formControlName="isDefault" /> Set as Default Address
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-save" [disabled]="addressForm.invalid">
+          {{ editAddressById ? 'Update Address' : 'Add Address' }}
+        </button>
+
+        @if (editAddressById) {
+          <button type="button" class="btn-cancel" (click)="cancelAddressEdit()">Cancel</button>
+        }
+      </div>
+    </form>
+
+    <div class="addresses-list">
+      @for (address of userAddresses; track address._id) {
+        <div class="address-card">
+          <div class="address-info">
+            <span class="badge">{{ address.label }}</span>
+            <p>{{ address.addressText }}</p>
+            <small>Address phone: {{ address.phone }}</small>
+            @if (address.isDefault) {
+              <span class="default-badge">Default</span>
+            }
+          </div>
+          <div class="address-actions">
+            <button class="btn-edit" (click)="editUserAddress(address)">Edit</button>
+          </div>
+        </div>
+      } @empty {
+        <p class="no-address">No addresses found. Add one above.</p>
+      }
+    </div>
+  </div>
+
+  <!-- قسم التقييم (Testimonial) -->
+  <div class="profile-card">
+    <div class="card-header">
+      <h2>Add Your Testimonial</h2>
+    </div>
+
+    <form [formGroup]="testimonialForm" (ngSubmit)="addTestimonial()" class="testimonial-form">
+      <!-- حقل النجوم -->
+      <div class="form-group">
+        <label>Rate Us</label>
+        <div class="stars-rating">
+          <!-- بنعمل 5 نجوم، كل نجمة هي Radio Button -->
+          @for (star of [5, 4, 3, 2, 1]; track star) {
+            <input type="radio" [id]="'star-' + star" [value]="star" formControlName="rank" />
+            <label [for]="'star-' + star" class="star">★</label>
+          }
+        </div>
+      </div>
+
+      <!-- حقل الرسالة -->
+      <div class="form-group">
+        <label>Your Feedback</label>
+        <textarea
+          formControlName="message"
+          rows="4"
+          placeholder="Tell us about your experience..."
+        ></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-save" [disabled]="testimonialForm.invalid">
+          Submit Testimonial
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

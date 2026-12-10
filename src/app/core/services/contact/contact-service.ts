@@ -17,7 +17,6 @@ export class ContactService {
     return this._http.post(this._apiURL, contact);
   }
 
-// في contact-service.ts
 updateContact(id: string, data: { status?: string, isSeen?: boolean }) {
     return this._http.put<IResponse<IContact>>(`${this._apiURL}/${id}`, data);
 }
