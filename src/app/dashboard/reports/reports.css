@@ -1,0 +1,197 @@
+/* =========================================
+   1. الحاوية الرئيسية
+   ========================================= */
+.reports-container {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.header-section {
+  margin-bottom: 30px;
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 15px;
+}
+
+.header-section h2 {
+  color: #333;
+  font-size: 1.8rem;
+  margin: 0;
+  font-weight: 700;
+}
+
+/* =========================================
+   2. فورم الفلترة
+   ========================================= */
+.filter-card {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-bottom: 30px;
+  border: 1px solid #eaeaea;
+}
+
+.filter-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.filter-form .form-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 200px;
+}
+
+.filter-form label {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #555;
+}
+
+.filter-form input[type='date'] {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.filter-form input[type='date']:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+}
+
+.btn-generate {
+  background-color: #0d6efd;
+  color: white;
+  border: none;
+  padding: 11px 24px;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  height: 42px; /* عشان يبقى بنفس طول الـ inputs */
+}
+
+.btn-generate:hover {
+  background-color: #0b5ed7;
+}
+
+/* =========================================
+   3. شبكة التقارير (Grid)
+   ========================================= */
+.reports-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 20px;
+}
+
+.report-card {
+  background-color: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eaeaea;
+}
+
+.report-card.full-width {
+  grid-column: 1 / -1; /* بتاخد العرض كله */
+}
+
+.report-card h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #0d6efd;
+  font-size: 1.2rem;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+/* =========================================
+   4. كارت الإحصائيات (Overall)
+   ========================================= */
+.overall-card {
+  background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%);
+  color: white;
+}
+
+.overall-card h3 {
+  color: white;
+  border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+.stats-row {
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+/* =========================================
+   5. الجداول (Tables)
+   ========================================= */
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.report-table th,
+.report-table td {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.report-table th {
+  background-color: #f8f9fa;
+  color: #555;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.report-table tr:last-child td {
+  border-bottom: none;
+}
+
+.report-table tr:hover {
+  background-color: #f9fbfd;
+}
+
+/* =========================================
+   6. حالة عدم وجود داتا
+   ========================================= */
+.no-data {
+  text-align: center;
+  color: #777;
+  padding: 20px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  border: 2px dashed #ddd;
+  color: #777;
+  font-size: 1.1rem;
+}

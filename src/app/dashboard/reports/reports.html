@@ -1,1 +1,134 @@
-<p>reports works!</p>
+<div class="reports-container">
+  <div class="header-section">
+    <h2>Sales Reports</h2>
+  </div>
+
+  <div class="filter-card">
+    <form [formGroup]="dateForm" (ngSubmit)="generateReports()" class="filter-form">
+      <div class="form-group">
+        <label>Start Date</label>
+        <input type="date" formControlName="startDate" />
+      </div>
+
+      <div class="form-group">
+        <label>End Date</label>
+        <input type="date" formControlName="endDate" />
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-generate">Generate Report</button>
+      </div>
+    </form>
+  </div>
+
+  @if (reports) {
+    <div class="reports-grid">
+      
+      @if (reports.overallOrders && reports.overallOrders.length > 0) {
+        <div class="report-card overall-card">
+          <h3>Overall Summary</h3>
+          <div class="stats-row">
+            <div class="stat-item">
+              <span class="stat-value">{{ reports.overallOrders[0].totalOrdersAmount | currency:'EGP ' }}</span>
+              <span class="stat-label">Total Revenue</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">{{ reports.overallOrders[0].totalUnits }}</span>
+              <span class="stat-label">Total Units Sold</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">{{ reports.overallOrders[0].numberOfOrders }}</span>
+              <span class="stat-label">Total Orders</span>
+            </div>
+          </div>
+        </div>
+      }
+
+      <div class="report-card">
+        <h3>Top 5 Products</h3>
+        @if (reports.topProduct && reports.topProduct.length > 0) {
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Units Sold</th>
+                <th>Revenue</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (product of reports.topProduct; track product._id) {
+                <tr>
+                  <td>{{ product.name }}</td>
+                  <td>{{ product.quantitySold }}</td>
+                  <td>{{ product.revenue | currency:'EGP ' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        } @else {
+          <p class="no-data">No products sold in this period.</p>
+        }
+      </div>
+
+      <div class="report-card">
+        <h3>Top 5 Customers</h3>
+        @if (reports.topUser && reports.topUser.length > 0) {
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Email</th>
+                <th>Total Spent</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (user of reports.topUser; track user._id) {
+                <tr>
+                  <td>{{ user.name }}</td>
+                  <td>{{ user.email }}</td>
+                  <td>{{ user.totalSpent | currency:'EGP ' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        } @else {
+          <p class="no-data">No customers in this period.</p>
+        }
+      </div>
+
+      <div class="report-card full-width">
+        <h3>Monthly Sales Overview</h3>
+        @if (reports.monthlyOrders && reports.monthlyOrders.length > 0) {
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Month/Year</th>
+                <th>Total Orders</th>
+                <th>Total Units</th>
+                <th>Total Revenue</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (month of reports.monthlyOrders; track month._id) {
+                <tr>
+                  <td>{{ month._id.month }} / {{ month._id.year }}</td>
+                  <td>{{ month.totalOrders }}</td>
+                  <td>{{ month.totalQuantity }}</td>
+                  <td>{{ month.totalRevenue | currency:'EGP ' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        } @else {
+          <p class="no-data">No monthly data available.</p>
+        }
+      </div>
+
+    </div>
+  } @else {
+    <div class="empty-state">
+      <p>Select a date range and click "Generate Report" to view sales data.</p>
+    </div>
+  }
+
+</div>
