@@ -1,1 +1,61 @@
-<p>cart works!</p>
+<div class="cart-container">
+  <h2>Shopping Cart</h2>
+
+  @if (cartItems && cartItems.length > 0) {
+    <div class="cart-content">
+      <div class="cart-items-list">
+        @for (item of cartItems; track $index) {
+          <div class="cart-item">
+            <!-- استخدام getProductData للصورة والاسم -->
+            <img
+              [src]="
+                getProductData(item).img
+                  ? staticURL + getProductData(item).img
+                  : 'assets/placeholder.png'
+              "
+              [alt]="getProductData(item).name"
+              class="item-img"
+            />
+
+            <div class="item-details">
+              <h3>{{ getProductData(item).name }}</h3>
+              <p class="item-price">Price: {{ getProductData(item).price }} EGP</p>
+            </div>
+
+            <div class="quantity-controls">
+              <!-- استخدام getProductId في الـ Update -->
+              <button (click)="updateQuantity(getProductId(item), item.quantity - 1)">-</button>
+              <span>{{ item.quantity }}</span>
+              <button (click)="updateQuantity(getProductId(item), item.quantity + 1)">+</button>
+            </div>
+
+            <div class="item-subtotal">
+              {{ (getProductData(item).price || item.priceWhenAdded) * item.quantity }} EGP
+            </div>
+
+            <!-- استخدام getProductId في الـ Delete -->
+            <button class="btn-remove" (click)="deleteCart(getProductId(item))">Remove</button>
+          </div>
+        }
+      </div>
+
+      <div class="cart-summary">
+        <h3>Order Summary</h3>
+        <div class="summary-row">
+          <span>Total Items:</span>
+          <span>{{ cartItems.length }}</span>
+        </div>
+        <div class="summary-row">
+          <span>Total Price:</span>
+          <span class="total-price">{{ totalPrice }} EGP</span>
+        </div>
+        <a routerLink="/checkout" class="btn-checkout">Proceed to Checkout</a>
+      </div>
+    </div>
+  } @else {
+    <div class="empty-cart">
+      <p>Your cart is empty.</p>
+      <a routerLink="/products-list" class="btn-shop">Start Shopping</a>
+    </div>
+  }
+</div>

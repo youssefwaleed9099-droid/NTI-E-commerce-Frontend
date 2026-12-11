@@ -1,0 +1,223 @@
+/* =========================================
+   1. الحاوية الرئيسية
+   ========================================= */
+.cart-container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.cart-container h2 {
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #0d6efd;
+  padding-bottom: 10px;
+}
+
+/* =========================================
+   2. محتوى السلة (Grid: Items + Summary)
+   ========================================= */
+.cart-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* الـ Items بتاخد مساحة أكبر */
+  gap: 30px;
+}
+
+/* =========================================
+   3. قائمة المنتجات
+   ========================================= */
+.cart-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background-color: #fff;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eaeaea;
+}
+
+.item-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.item-details {
+  flex: 1;
+}
+
+.item-details h3 {
+  margin: 0 0 5px 0;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.item-price {
+  color: #777;
+  font-size: 0.9rem;
+}
+
+/* أزرار الكمية */
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #f8f9fa;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+.quantity-controls button {
+  background-color: #fff;
+  border: 1px solid #ccc;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s;
+}
+
+.quantity-controls button:hover {
+  background-color: #0d6efd;
+  color: white;
+  border-color: #0d6efd;
+}
+
+.quantity-controls span {
+  font-weight: 600;
+  min-width: 20px;
+  text-align: center;
+}
+
+.item-subtotal {
+  font-weight: 700;
+  color: #0d6efd;
+  min-width: 80px;
+  text-align: right;
+}
+
+.btn-remove {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background-color 0.2s;
+}
+
+.btn-remove:hover {
+  background-color: #c82333;
+}
+
+/* =========================================
+   4. ملخص الطلب (Summary)
+   ========================================= */
+.cart-summary {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eaeaea;
+  height: fit-content;
+  position: sticky;
+  top: 20px; /* يفضل ثابت لما تعمل Scroll */
+}
+
+.cart-summary h3 {
+  margin-top: 0;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 15px 0;
+  color: #555;
+}
+
+.total-price {
+  font-weight: 700;
+  color: #0d6efd;
+  font-size: 1.2rem;
+}
+
+.btn-checkout {
+  display: block;
+  width: 100%;
+  background-color: #0d6efd;
+  color: white;
+  text-align: center;
+  padding: 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  margin-top: 20px;
+  transition: background-color 0.2s;
+}
+
+.btn-checkout:hover {
+  background-color: #0b5ed7;
+}
+
+/* =========================================
+   5. السلة الفاضية
+   ========================================= */
+.empty-cart {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  border: 2px dashed #ddd;
+}
+
+.empty-cart p {
+  font-size: 1.2rem;
+  color: #777;
+  margin-bottom: 20px;
+}
+
+.btn-shop {
+  background-color: #0d6efd;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* =========================================
+   6. التجاوب مع الموبايل
+   ========================================= */
+@media (max-width: 768px) {
+  .cart-content {
+    grid-template-columns: 1fr; /* عمود واحد */
+  }
+
+  .cart-item {
+    flex-wrap: wrap; /* يسمح بالعناصر تنزل تحت بعض */
+  }
+
+  .item-details {
+    flex-basis: 100%; /* الاسم ياخد العرض كله */
+  }
+
+  .item-subtotal {
+    text-align: left;
+  }
+}

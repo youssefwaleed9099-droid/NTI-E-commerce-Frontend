@@ -24,7 +24,27 @@
         }
       </div>
 
-      <button class="btn-add-cart">Add to Cart</button>
+      <!-- حقل الكمية وزرار الإضافة -->
+      <div class="purchase-section">
+        <div class="quantity-input">
+          <label>Quantity:</label>
+          <input
+            type="number"
+            [(ngModel)]="quantity"
+            min="1"
+            [max]="myProduct.stockQty"
+            [disabled]="!myProduct.isAvailable"
+          />
+        </div>
+
+        <button
+          class="btn-add-cart"
+          (click)="addToCart(myProduct._id, quantity)"
+          [disabled]="!myProduct.isAvailable"
+        >
+          Add to Cart
+        </button>
+      </div>
     </div>
   </div>
 }

@@ -3,8 +3,8 @@ import { inject, Service } from '@angular/core';
 import { env } from '../../../../../environment/env';
 import { AuthService } from '../auth/auth-service';
 import { IResponse } from '../../models/response.model';
-import { ICart, ICartItem } from '../../models/cart.model';
-import { of, tap } from 'rxjs';
+import { ICart, ICartItem, IGuestCartItem } from '../../models/cart.model';
+import { map, Observable, of, tap } from 'rxjs';
 
 @Service()
 export class CartService {
@@ -14,10 +14,12 @@ export class CartService {
 
   getCart() {
     if (this._authService.checkIfLogedIn()) {
-      return this._http.get<IResponse<ICart>>(this._apiURL);
+      return this._http
+        .get<IResponse<ICart>>(this._apiURL)
+        .pipe(map((res: IResponse<ICart>) => res.data.items));
     } else {
       const localCart = localStorage.getItem('guestCart');
-      const parsedCart = localCart ? JSON.parse(localCart) : [];
+      const parsedCart: ICartItem[] = localCart ? JSON.parse(localCart) : [];
       return of(parsedCart);
     }
   }
@@ -27,25 +29,27 @@ export class CartService {
       return this._http.post(this._apiURL, { productId, quantity });
     } else {
       const localCartString = localStorage.getItem('guestCart');
-      let localCart = localCartString ? JSON.parse(localCartString) : [];
+      let localCart: IGuestCartItem[] = localCartString ? JSON.parse(localCartString) : [];
 
-      const existingItem = localCart.find((item: ICartItem) => item.product === productId);
+      const existingItem = localCart.find((item) => item.product === productId);
+
       if (existingItem) {
         existingItem.quantity += quantity;
       } else {
-        localCart.push({ product: productId, quantity });
+        localCart.push({ product: productId, quantity, priceWhenAdded: 0 });
       }
 
       localStorage.setItem('guestCart', JSON.stringify(localCart));
-      return localCart;
+      return of(localCart);
     }
   }
 
-  mergeCart() {
+  mergeCart(): Observable<any> {
     const guestCartString = localStorage.getItem('guestCart');
-    if (!guestCartString) return;
+    if (!guestCartString) return of(null);
     const guestCart = JSON.parse(guestCartString);
     if (guestCart.length === 0) return of(null);
+
     return this._http
       .post(`${this._apiURL}/merge`, { items: guestCart })
       .pipe(tap(() => localStorage.removeItem('guestCart')));
