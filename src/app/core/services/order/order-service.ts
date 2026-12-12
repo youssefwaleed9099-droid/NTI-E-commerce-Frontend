@@ -13,7 +13,7 @@ export class OrderService {
     return this._http.get<IResponse<IOrder[]>>(`${this._apiURL}/admin`);
   }
 
-  getUserOrder() {
+  getUserOrders() {
     return this._http.get<IResponse<IOrder[]>>(`${this._apiURL}/user`);
   }
 

@@ -1,1 +1,63 @@
-<p>checkout works!</p>
+<div class="checkout-container">
+  <h2>Checkout</h2>
+
+  <div class="checkout-content">
+    <div class="order-summary-section">
+      <h3>Order Summary</h3>
+
+      @if (cartItems && cartItems.length > 0) {
+        <div class="cart-items">
+          @for (item of cartItems; track $index) {
+            <div class="checkout-item">
+              <span class="item-name"
+                >{{ item.product?.name || 'Product' }} (x{{ item.quantity }})</span
+              >
+              <span class="item-price"
+                >{{ (item.priceWhenAdded || item.product?.price) * item.quantity }} EGP</span
+              >
+            </div>
+          }
+        </div>
+        <div class="total-row">
+          <strong>Total:</strong>
+          <span class="total-price">{{ totalPrice }} EGP</span>
+        </div>
+      } @else {
+        <p class="empty-cart">Your cart is empty.</p>
+      }
+    </div>
+
+    <div class="shipping-form-section">
+      <h3>Shipping Address</h3>
+
+      <form [formGroup]="checkoutForm" (ngSubmit)="placeOrder()">
+        <div class="form-group">
+          <label>Label (e.g., Home, Work)</label>
+          <input type="text" formControlName="label" placeholder="Enter label" />
+        </div>
+
+        <div class="form-group">
+          <label>Address Details</label>
+          <textarea
+            formControlName="addressText"
+            rows="3"
+            placeholder="Enter full address"
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="text" formControlName="phone" placeholder="Enter phone number" />
+        </div>
+
+        <button
+          type="submit"
+          class="btn-place-order"
+          [disabled]="checkoutForm.invalid || cartItems.length === 0"
+        >
+          Place Order
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

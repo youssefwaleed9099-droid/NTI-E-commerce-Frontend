@@ -1,0 +1,162 @@
+/* =========================================
+   1. الحاوية الرئيسية
+   ========================================= */
+.checkout-container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.checkout-container h2 {
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #0d6efd;
+  padding-bottom: 10px;
+}
+
+.checkout-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* جزئين متساويين */
+  gap: 30px;
+}
+
+/* =========================================
+   2. ملخص السلة
+   ========================================= */
+.order-summary-section {
+  background-color: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eaeaea;
+}
+
+.order-summary-section h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #0d6efd;
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.checkout-item {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.item-name {
+  color: #333;
+}
+
+.item-price {
+  font-weight: 600;
+  color: #555;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2rem;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 2px solid #eee;
+}
+
+.total-price {
+  color: #0d6efd;
+  font-weight: 700;
+}
+
+.empty-cart {
+  text-align: center;
+  color: #777;
+  padding: 20px;
+}
+
+/* =========================================
+   3. فورم الشحن
+   ========================================= */
+.shipping-form-section {
+  background-color: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eaeaea;
+}
+
+.shipping-form-section h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #0d6efd;
+}
+
+.form-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #555;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+}
+
+/* زرار تأكيد الطلب */
+.btn-place-order {
+  width: 100%;
+  background-color: #0d6efd;
+  color: white;
+  border: none;
+  padding: 14px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-top: 10px;
+}
+
+.btn-place-order:hover:not(:disabled) {
+  background-color: #0b5ed7;
+}
+
+.btn-place-order:disabled {
+  background-color: #a0c4ff;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   4. التجاوب مع الموبايل
+   ========================================= */
+@media (max-width: 768px) {
+  .checkout-content {
+    grid-template-columns: 1fr; /* عمود واحد في الموبايل */
+  }
+}
