@@ -73,6 +73,24 @@ form h2 {
   transform: scale(0.98);
 }
 
+/* تنسيق رسالة الخطأ */
+.error-msg {
+  margin-top: 5px;
+  color: #dc3545; /* لون أحمر */
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* تنسيق الحقل اللي فيه خطأ */
+.form-control.ng-invalid.ng-touched {
+  border-color: #dc3545;
+  background-color: #fff8f8;
+}
+
+.form-control.ng-invalid.ng-touched:focus {
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.15);
+}
+
 @media (max-width: 480px) {
   form {
     padding: 30px 20px;

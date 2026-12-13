@@ -92,3 +92,23 @@ button:hover {
 .text-center {
   text-align: center;
 }
+
+/* تنسيق رسالة الخطأ */
+.error-msg {
+  margin-top: 5px;
+  color: #dc3545; /* لون أحمر */
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+}
+
+/* تنسيق الحقل اللي فيه خطأ (اختياري) */
+.form-group input.ng-invalid.ng-touched {
+  border-color: #dc3545; /* حدود حمراء */
+  background-color: #fff8f8;
+}
+
+.form-group input.ng-invalid.ng-touched:focus {
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.15);
+}

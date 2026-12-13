@@ -7,29 +7,96 @@
   </div>
 
   <!-- فورم إضافة الأدمن -->
-  @if (isAddingAdmin) {
+@if (isAddingAdmin) {
     <div class="form-container add-admin-form">
       <h3>Add New Admin</h3>
       <form [formGroup]="adminForm" (ngSubmit)="onSubmit()">
+        
         <div class="form-row">
+          <!-- Username -->
           <div class="form-group">
             <label>Username</label>
-            <input type="text" formControlName="username" placeholder="Enter username" />
+            <input 
+              type="text" 
+              formControlName="username" 
+              placeholder="Enter username" 
+              [class.is-invalid]="adminForm.get('username')?.invalid && adminForm.get('username')?.touched"
+            />
+            @if (adminForm.get('username')?.invalid && adminForm.get('username')?.touched) {
+              <div class="error-text">
+                @if (adminForm.get('username')?.errors?.['required']) {
+                  <span>Username is required.</span>
+                }
+                @if (adminForm.get('username')?.errors?.['minlength']) {
+                  <span>Username must be at least 3 characters.</span>
+                }
+              </div>
+            }
           </div>
+
+          <!-- Email -->
           <div class="form-group">
             <label>Email</label>
-            <input type="email" formControlName="email" placeholder="Enter email" />
+            <input 
+              type="email" 
+              formControlName="email" 
+              placeholder="Enter email" 
+              [class.is-invalid]="adminForm.get('email')?.invalid && adminForm.get('email')?.touched"
+            />
+            @if (adminForm.get('email')?.invalid && adminForm.get('email')?.touched) {
+              <div class="error-text">
+                @if (adminForm.get('email')?.errors?.['required']) {
+                  <span>Email is required.</span>
+                }
+                @if (adminForm.get('email')?.errors?.['email']) {
+                  <span>Please enter a valid email address.</span>
+                }
+              </div>
+            }
           </div>
         </div>
 
         <div class="form-row">
+          <!-- Password -->
           <div class="form-group">
             <label>Password</label>
-            <input type="password" formControlName="password" placeholder="Enter password" />
+            <input 
+              type="password" 
+              formControlName="password" 
+              placeholder="Enter password" 
+              [class.is-invalid]="adminForm.get('password')?.invalid && adminForm.get('password')?.touched"
+            />
+            @if (adminForm.get('password')?.invalid && adminForm.get('password')?.touched) {
+              <div class="error-text">
+                @if (adminForm.get('password')?.errors?.['required']) {
+                  <span>Password is required.</span>
+                }
+                @if (adminForm.get('password')?.errors?.['minlength']) {
+                  <span>Password must be at least 6 characters.</span>
+                }
+              </div>
+            }
           </div>
+
+          <!-- Phone -->
           <div class="form-group">
             <label>Phone</label>
-            <input type="text" formControlName="phone" placeholder="Enter phone" />
+            <input 
+              type="text" 
+              formControlName="phone" 
+              placeholder="Enter phone" 
+              [class.is-invalid]="adminForm.get('phone')?.invalid && adminForm.get('phone')?.touched"
+            />
+            @if (adminForm.get('phone')?.invalid && adminForm.get('phone')?.touched) {
+              <div class="error-text">
+                @if (adminForm.get('phone')?.errors?.['required']) {
+                  <span>Phone is required.</span>
+                }
+                @if (adminForm.get('phone')?.errors?.['pattern']) {
+                  <span>Phone must be 11 digits.</span>
+                }
+              </div>
+            }
           </div>
         </div>
 

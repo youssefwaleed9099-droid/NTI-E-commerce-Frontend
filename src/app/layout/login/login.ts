@@ -20,9 +20,7 @@ export class Login {
     this.authService.login(loginForm.value).subscribe({
       next: () => {
         this._cartService.mergeCart().subscribe({
-          next: () => {
-            this._router.navigate(['/']);
-          },
+          next: () => {},
           error: (err: any) => console.log(err),
         });
       },

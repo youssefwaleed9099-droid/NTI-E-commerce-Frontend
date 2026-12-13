@@ -200,3 +200,22 @@
   color: #777;
   font-size: 1.1rem;
 }
+
+/* تنسيقات الـ Validation */
+input.is-invalid {
+  border-color: #dc3545 !important; /* لون أحمر */
+  background-color: #fff8f8; /* خلفية حمراء فاتحة جداً */
+}
+
+input.is-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.2) !important;
+}
+
+.error-text {
+  color: #dc3545;
+  font-size: 0.85rem;
+  margin-top: 5px;
+  display: flex;
+  flex-direction: column; /* لو فيه أكتر من رسالة */
+  gap: 2px;
+}
