@@ -1,1 +1,84 @@
-<p>orders-management works!</p>
+<div class="dashboard-orders-container">
+  <div class="header-section">
+    <h2>Orders Management</h2>
+
+    <!-- فلتر الحالة -->
+    <div class="filter-section">
+      <label>Filter by Status:</label>
+      <select [(ngModel)]="selectedStatus" (change)="applyFilter()">
+        <option value="All">All Orders</option>
+        <option value="Pending">Pending</option>
+        <option value="Preparing">Preparing</option>
+        <option value="Shipped">Shipped</option>
+        <option value="Delivered">Delivered</option>
+        <option value="Cancelled by User">Cancelled by User</option>
+        <option value="Cancelled by Admin">Cancelled by Admin</option>
+        <option value="Rejected">Rejected</option>
+        <option value="Refund">Refund</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="orders-table">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Customer</th>
+          <th>Date</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (order of filteredOrders; track order._id) {
+          <tr>
+            <td class="order-id">{{ order._id }}</td>
+            <td>{{ order.user?.username || 'User' }}</td>
+            <td>{{ order.createdAt | date: 'short' }}</td>
+            <td>{{ order.total }} EGP</td>
+            <td>
+              <!-- عرض الحالة الحالية -->
+              <span
+                class="status-badge"
+                [ngClass]="{
+                  pending: order.status === 'Pending',
+                  preparing: order.status === 'Preparing',
+                  shipped: order.status === 'Shipped',
+                  delivered: order.status === 'Delivered',
+                  cancelled:
+                    order.status === 'Cancelled by User' || order.status === 'Cancelled by Admin',
+                  rejected: order.status === 'Rejected',
+                  refund: order.status === 'Refund',
+                }"
+              >
+                {{ order.status }}
+              </span>
+            </td>
+            <td>
+              <!-- Select لتغيير الحالة -->
+              <select
+                class="status-select"
+                [value]="order.status"
+                (change)="updateStatus(order._id, $event)"
+              >
+                <option value="Pending">Pending</option>
+                <option value="Preparing">Preparing</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled by Admin">Cancelled by Admin</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Refund">Refund</option>
+              </select>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="no-data">No orders found.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

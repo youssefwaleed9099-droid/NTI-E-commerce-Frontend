@@ -1,4 +1,4 @@
-import { IAddress } from './user.model';
+import { IAddress, IUser } from './user.model';
 
 export interface IOrderProduct {
   _id: string;
@@ -19,7 +19,7 @@ export interface IOrderPayload {
 
 export interface IOrder {
   _id: string;
-  user: string;
+  user: IUser;
   items: IOrderItems[];
   adderss_Snapshot: IAddress;
   total: number;

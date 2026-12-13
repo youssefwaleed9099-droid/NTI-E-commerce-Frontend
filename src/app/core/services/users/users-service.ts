@@ -13,6 +13,10 @@ export class UsersService {
     return this._http.post<IResponse<IUser>>(this._apiURL, userData);
   }
 
+  addAdmin(AdminData: Partial<IUser>) {
+    return this._http.post<IResponse<IUser>>(`${this._apiURL}/add-admin`, AdminData);
+  }
+
   getAllUsers() {
     return this._http.get<IResponse<IUser[]>>(this._apiURL);
   }
@@ -22,7 +26,7 @@ export class UsersService {
   }
 
   getUserProfile() {
-    return this._http.get<IResponse<IUser>>(`${this._apiURL}/profile/me`)
+    return this._http.get<IResponse<IUser>>(`${this._apiURL}/profile/me`);
   }
 
   updateUser(id: string, userData: Partial<IUser>) {

@@ -2,6 +2,7 @@
   <h2>Checkout</h2>
 
   <div class="checkout-content">
+    <!-- 1. ملخص السلة (اليسار) -->
     <div class="order-summary-section">
       <h3>Order Summary</h3>
 
@@ -27,17 +28,52 @@
       }
     </div>
 
+    <!-- 2. عنوان الشحن (اليمين) -->
     <div class="shipping-form-section">
-      <h3>Shipping Address</h3>
+      <!-- عرض العناوين المحفوظة (لو موجودة) -->
+      <!-- عرض العناوين المحفوظة (لو موجودة) -->
+      <div class="saved-addresses-section">
+        <h3>Saved Addresses</h3>
+        <p class="hint">Select a saved address or enter a new one below.</p>
 
+        <div class="addresses-grid">
+          @for (addr of userAddresses; track addr._id) {
+            <!-- <--- التعديل هنا -->
+            <div
+              class="address-card"
+              [class.selected]="selectedAddress?._id === addr._id"
+              (click)="
+                selectedAddress = addr;
+                checkoutForm.patchValue({
+                  label: addr.label,
+                  addressText: addr.addressText,
+                  phone: addr.phone,
+                })
+              "
+            >
+              <div class="address-header">
+                <strong>{{ addr.label }}</strong>
+                @if (addr.isDefault) {
+                  <span class="default-badge">Default</span>
+                }
+              </div>
+              <p class="address-text">{{ addr.addressText }}</p>
+              <p class="address-phone">{{ addr.phone }}</p>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- فورم العنوان (للتعديل أو الإضافة) -->
+      <h3>Shipping Details</h3>
       <form [formGroup]="checkoutForm" (ngSubmit)="placeOrder()">
         <div class="form-group">
-          <label>Label (e.g., Home, Work)</label>
+          <label>Address Label (e.g., Home, Work)</label>
           <input type="text" formControlName="label" placeholder="Enter label" />
         </div>
 
         <div class="form-group">
-          <label>Address Details</label>
+          <label>Full Address</label>
           <textarea
             formControlName="addressText"
             rows="3"

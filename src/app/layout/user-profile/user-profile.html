@@ -1,25 +1,22 @@
 <div class="profile-container">
+  <!-- 1. بيانات الحساب -->
   <div class="profile-card">
     <div class="card-header">
       <h2>Account Information</h2>
     </div>
-
     <form [formGroup]="userForm" (ngSubmit)="onSubmitUser()" class="profile-form">
       <div class="form-group">
         <label>Username</label>
         <input type="text" formControlName="username" placeholder="Enter username" />
       </div>
-
       <div class="form-group">
         <label>Email</label>
         <input type="email" formControlName="email" placeholder="Enter email" />
       </div>
-
       <div class="form-group">
         <label>Phone Number</label>
         <input type="text" formControlName="phone" placeholder="Enter phone number" />
       </div>
-
       <div class="form-actions">
         <button type="submit" class="btn-save" [disabled]="userForm.invalid">Save Changes</button>
         <button type="button" class="btn-cancel" (click)="cancelUserEdit()">Cancel</button>
@@ -27,56 +24,50 @@
     </form>
   </div>
 
-  <!-- 2. قسم العناوين -->
+  <!-- 2. العناوين -->
   <div class="profile-card">
     <div class="card-header">
       <h2>My Addresses</h2>
     </div>
 
+    <!-- فورم إضافة/تعديل عنوان -->
     <form [formGroup]="addressForm" (ngSubmit)="onSubmitAddress()" class="address-form">
       <h3>{{ editAddressById ? 'Edit Address' : 'Add New Address' }}</h3>
-
       <div class="form-row">
         <div class="form-group">
-          <label>Label (e.g., Home, Work)</label>
-          <input type="text" formControlName="label" placeholder="Enter label" />
+          <label>Label</label>
+          <input type="text" formControlName="label" placeholder="Home, Work, etc." />
         </div>
-
         <div class="form-group">
           <label>Phone</label>
-          <input type="text" formControlName="phone" placeholder="Enter phone" />
+          <input type="text" formControlName="phone" placeholder="Phone" />
         </div>
       </div>
-
       <div class="form-group">
         <label>Address Details</label>
-        <input type="text" formControlName="addressText" placeholder="Enter full address" />
+        <input type="text" formControlName="addressText" placeholder="Full address" />
       </div>
-
       <div class="form-group checkbox-group">
-        <label>
-          <input type="checkbox" formControlName="isDefault" /> Set as Default Address
-        </label>
+        <label><input type="checkbox" formControlName="isDefault" /> Set as Default Address</label>
       </div>
-
       <div class="form-actions">
         <button type="submit" class="btn-save" [disabled]="addressForm.invalid">
           {{ editAddressById ? 'Update Address' : 'Add Address' }}
         </button>
-
         @if (editAddressById) {
           <button type="button" class="btn-cancel" (click)="cancelAddressEdit()">Cancel</button>
         }
       </div>
     </form>
 
+    <!-- عرض العناوين -->
     <div class="addresses-list">
       @for (address of userAddresses; track address._id) {
         <div class="address-card">
           <div class="address-info">
             <span class="badge">{{ address.label }}</span>
             <p>{{ address.addressText }}</p>
-            <small>Address phone: {{ address.phone }}</small>
+            <small>{{ address.phone }}</small>
             @if (address.isDefault) {
               <span class="default-badge">Default</span>
             }
@@ -91,26 +82,77 @@
     </div>
   </div>
 
-  <!-- قسم التقييم (Testimonial) -->
+  <!-- 3. الأوردرات -->
   <div class="profile-card">
     <div class="card-header">
-      <h2>Add Your Testimonial</h2>
+      <h2>My Orders</h2>
     </div>
 
+    <!-- الجدول (شيلنا الـ @if وخليها @for و @empty) -->
+    <div class="table-responsive">
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Date</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (order of userOrders; track order._id) {
+            <tr>
+              <td>{{ order._id }}</td>
+              <td>{{ order.createdAt | date: 'short' }}</td>
+              <td>{{ order.total }} EGP</td>
+              <td>
+                <span
+                  class="status-badge"
+                  [ngClass]="{
+                    pending: order.status === 'Pending',
+                    shipped: order.status === 'Shipped',
+                    delivered: order.status === 'Delivered',
+                    cancelled:
+                      order.status === 'Cancelled by User' || order.status === 'Cancelled by Admin',
+                  }"
+                >
+                  {{ order.status }}
+                </span>
+              </td>
+              <td>
+                @if (order.status === 'Pending') {
+                  <button class="btn-cancel-order" (click)="cancelOrder(order._id)">
+                    Cancel
+                  </button>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="no-orders">You have no orders yet.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 4. التقييمات (Testimonial) -->
+  <div class="profile-card">
+    <div class="card-header">
+      <h2>Add a Testimonial</h2>
+    </div>
     <form [formGroup]="testimonialForm" (ngSubmit)="addTestimonial()" class="testimonial-form">
-      <!-- حقل النجوم -->
       <div class="form-group">
         <label>Rate Us</label>
         <div class="stars-rating">
-          <!-- بنعمل 5 نجوم، كل نجمة هي Radio Button -->
           @for (star of [5, 4, 3, 2, 1]; track star) {
             <input type="radio" [id]="'star-' + star" [value]="star" formControlName="rank" />
             <label [for]="'star-' + star" class="star">★</label>
           }
         </div>
       </div>
-
-      <!-- حقل الرسالة -->
       <div class="form-group">
         <label>Your Feedback</label>
         <textarea
@@ -119,7 +161,6 @@
           placeholder="Tell us about your experience..."
         ></textarea>
       </div>
-
       <div class="form-actions">
         <button type="submit" class="btn-save" [disabled]="testimonialForm.invalid">
           Submit Testimonial

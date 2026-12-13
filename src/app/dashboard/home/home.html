@@ -1,1 +1,68 @@
-<p>home works!</p>
+<div class="dashboard-home-container">
+  <div class="header-section">
+    <h2>Welcome Back, Admin!</h2>
+    <p>Here is a quick overview of your store's activity.</p>
+  </div>
+
+  <!-- 3 كروت الإحصائيات -->
+  <div class="stats-grid">
+    
+    <!-- 1. Pending Orders -->
+    <div class="stat-card orders-card">
+      <div class="stat-icon">📦</div>
+      <div class="stat-details">
+        <h3>Pending Orders</h3>
+        <p class="stat-number">{{ pendingOrdersCount }}</p>
+        <a routerLink="/dashboard/orders-management" class="stat-link">View All Orders &rarr;</a>
+      </div>
+    </div>
+
+    <!-- 2. Pending Testimonials -->
+    <div class="stat-card testimonials-card">
+      <div class="stat-icon">⭐</div>
+      <div class="stat-details">
+        <h3>Pending Testimonials</h3>
+        <p class="stat-number">{{ pendingTestimonialsCount }}</p>
+        <a routerLink="/dashboard/testmonials" class="stat-link">Review Testimonials &rarr;</a>
+      </div>
+    </div>
+
+    <!-- 3. Unseen Messages -->
+    <div class="stat-card messages-card">
+      <div class="stat-icon">✉️</div>
+      <div class="stat-details">
+        <h3>Unseen Messages</h3>
+        <p class="stat-number">{{ unseenMessagesCount }}</p>
+        <a routerLink="/dashboard/contact" class="stat-link">Read Messages &rarr;</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- (اختياري) عرض آخر الأوردرات Pending -->
+  <div class="recent-section">
+    <h3>Recent Pending Orders</h3>
+    @if (recentOrders.length > 0) {
+      <table class="recent-table">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Total</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (order of recentOrders; track order._id) {
+            <tr>
+              <td>{{ order._id }}</td>
+              <td>{{ order.total }} EGP</td>
+              <td>{{ order.createdAt | date: 'short' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <p class="no-data">No pending orders at the moment.</p>
+    }
+  </div>
+</div>

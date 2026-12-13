@@ -23,11 +23,11 @@ export class Checkout implements OnInit {
   private _cdr = inject(ChangeDetectorRef);
   private _router = inject(Router);
 
-  cartItems!: ICartItem[];
+  cartItems: ICartItem[] = [];
   orders: IOrder[] = [];
   orderForUser!: IOrder;
   selectedAddress: IAddress | null = null;
-  orderId: string | string = '';
+  userAddresses: IAddress[] = [];
   totalPrice = 0;
 
   checkoutForm: FormGroup = new FormGroup({
@@ -40,6 +40,7 @@ export class Checkout implements OnInit {
     this.loadOrder();
     this._userServiec.getUserProfile().subscribe((res) => {
       const user = res.data;
+      this.userAddresses = user.addresses
       const addressDefault = user.addresses.find((addr) => addr.isDefault === true);
 
       if (addressDefault) {
@@ -61,6 +62,7 @@ export class Checkout implements OnInit {
           (total, item) => total + (item.priceWhenAdded || item.product.price) * item.quantity,
           0,
         );
+        this._cdr.detectChanges();
       },
       error: (err) => console.log(err),
     });

@@ -26,6 +26,75 @@
   font-weight: 700;
 }
 
+/* ... (باقي الـ CSS القديم) ... */
+
+/* تنسيق الفورم الجديد */
+.form-container {
+  background-color: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-bottom: 30px;
+  border: 1px solid #eaeaea;
+}
+
+.form-container h3 {
+  color: #0d6efd;
+  margin-bottom: 20px;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.form-row .form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #555;
+}
+
+.form-group input {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+}
+
+.form-actions {
+  margin-top: 20px;
+  text-align: right;
+}
+
+.btn-save {
+  background-color: #0d6efd;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-save:disabled {
+  background-color: #a0c4ff;
+  cursor: not-allowed;
+}
+
 /* =========================================
    2. تنسيق الجدول (Table)
    ========================================= */
@@ -121,7 +190,6 @@
 .btn-delete:active {
   transform: translateY(0);
 }
-
 
 .no-users {
   text-align: center;
